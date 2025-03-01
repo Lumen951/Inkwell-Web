@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>课程与成绩</title>
+    <style>
+        /* 导航样式复用 */
+        nav {
+            background-color: #333;
+            padding: 1em;
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+        }
+        nav li {
+            margin: 0 20px;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        nav a:hover {
+            background-color: #666;
+        }
+        
+        /* 表格样式 */
+        .content {
+            padding: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #4CAF50;
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        tr:hover {
+            background-color: #ddd;
+        }
+        
+        .total-row {
+            background-color: #e6f3ff;
+            font-weight: bold;
+        }
+        
+        .average-row {
+            background-color: #fff3e6;
+            font-weight: bold;
+        }
+        
+        caption {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="5.1.html">首页</a></li>
+            <li><a href="intro.html">简介</a></li>
+            <li><a href="products.html">产品</a></li>
+            <li><a href="services.html">服务</a></li>
+            <li><a href="contact.html">联系我们</a></li>
+            <li><a href="schedule.html">课程安排</a></li>
+        </ul>
+    </nav>
+    
+    <div class="content">
+        <!-- 课程表 -->
+        <table>
+            <caption>每周课程表</caption>
+            <tr>
+                <th>时间</th>
+                <th>星期一</th>
+                <th>星期二</th>
+                <th>星期三</th>
+                <th>星期四</th>
+                <th>星期五</th>
+            </tr>
+            <tr>
+                <td>8:00-9:40</td>
+                <td>高等数学<br>A101</td>
+                <td>英语<br>B203</td>
+                <td>物理<br>C305</td>
+                <td>程序设计<br>D401</td>
+                <td>数据结构<br>E502</td>
+            </tr>
+            <tr>
+                <td>10:00-11:40</td>
+                <td>线性代数<br>A102</td>
+                <td>计算机网络<br>B204</td>
+                <td>操作系统<br>C306</td>
+                <td>数据库<br>D402</td>
+                <td>软件工程<br>E503</td>
+            </tr>
+            <tr>
+                <td>14:00-15:40</td>
+                <td>Web开发<br>A103</td>
+                <td>人工智能<br>B205</td>
+                <td>机器学习<br>C307</td>
+                <td>深度学习<br>D403</td>
+                <td>云计算<br>E504</td>
+            </tr>
+        </table>
+
+        <!-- 成绩表 -->
+        <table>
+            <caption>学生成绩单</caption>
+            <tr>
+                <th>姓名</th>
+                <th>数学</th>
+                <th>英语</th>
+                <th>物理</th>
+                <th>程序设计</th>
+                <th>总分</th>
+                <th>平均分</th>
+            </tr>
+            <tr>
+                <td>张三</td>
+                <td>95</td>
+                <td>88</td>
+                <td>92</td>
+                <td>96</td>
+                <td rowspan="1">371</td>
+                <td rowspan="1">92.75</td>
+            </tr>
+            <tr>
+                <td>李四</td>
+                <td>87</td>
+                <td>90</td>
+                <td>85</td>
+                <td>88</td>
+                <td rowspan="1">350</td>
+                <td rowspan="1">87.50</td>
+            </tr>
+            <tr>
+                <td>王五</td>
+                <td>92</td>
+                <td>86</td>
+                <td>89</td>
+                <td>94</td>
+                <td rowspan="1">361</td>
+                <td rowspan="1">90.25</td>
+            </tr>
+            <tr class="total-row">
+                <td>班级总分</td>
+                <td>274</td>
+                <td>264</td>
+                <td>266</td>
+                <td>278</td>
+                <td colspan="2">1082</td>
+            </tr>
+            <tr class="average-row">
+                <td>班级平均分</td>
+                <td>91.33</td>
+                <td>88.00</td>
+                <td>88.67</td>
+                <td>92.67</td>
+                <td colspan="2">90.17</td>
+            </tr>
+        </table>
+    </div>
+</body>
+</html> 

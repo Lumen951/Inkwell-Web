@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>归淮的博客</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- 引入 Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        .blog-container {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .blog-main {
+            grid-column: 1;
+        }
+
+        .blog-sidebar {
+            grid-column: 2;
+        }
+
+        .blog-post {
+            margin-bottom: 40px;
+        }
+
+        .blog-post h2 {
+            margin-bottom: 16px;
+        }
+
+        .blog-meta {
+            color: #86868B;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .sidebar-section {
+            margin-bottom: 32px;
+        }
+
+        .category-list, .recent-posts {
+            list-style: none;
+            padding: 0;
+        }
+
+        .category-list li, .recent-posts li {
+            margin-bottom: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .blog-container {
+                grid-template-columns: 1fr;
+            }
+
+            .blog-sidebar {
+                grid-column: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="/">归淮</a>
+            </div>
+            <button class="mobile-menu-toggle" aria-label="切换菜单">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="#" class="active">首页</a></li>
+                <li><a href="#">文章</a></li>
+                <li><a href="#">项目</a></li>
+                <li><a href="#">关于</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero 区域 -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">归淮的个人博客</h1>
+            <p class="hero-subtitle">记录技术与生活的点滴</p>
+            <div class="hero-cta">
+                <a href="#latest-posts" class="cta-button">阅读最新文章</a>
+            </div>
+        </div>
+        <div class="hero-background"></div>
+    </header>
+
+    <!-- 最新文章区域 -->
+    <main>
+        <section id="latest-posts" class="latest-posts">
+            <div class="container">
+                <h2 class="section-title">最新文章</h2>
+                <div class="posts-grid">
+                    <!-- 文章卡片示例 -->
+                    <article class="post-card">
+                        <div class="post-image">
+                            <img src="https://picsum.photos/600/400" alt="文章配图">
+                        </div>
+                        <div class="post-content">
+                            <div class="post-meta">
+                                <time datetime="2024-01-20">2024年1月20日</time>
+                                <span class="post-category">技术</span>
+                            </div>
+                            <h3 class="post-title">构建响应式网站的最佳实践</h3>
+                            <p class="post-excerpt">探讨现代网站设计中的响应式布局技巧，以及如何确保在各种设备上提供最佳的用户体验...</p>
+                            <a href="#" class="read-more">阅读全文</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2024 归淮的博客. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- 主题切换按钮 -->
+    <button class="theme-switch">
+        切换主题
+    </button>
+
+    <script>
+        // 移动端菜单切换
+        document.querySelector('.mobile-menu-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+            this.classList.toggle('active');
+        });
+
+        // 主题切换
+        document.querySelector('.theme-switch').addEventListener('click', function() {
+            document.body.setAttribute('data-theme', 
+                document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'
+            );
+        });
+    </script>
+</body>
+</html> 

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>联系我们</title>
+    <style>
+        /* 复用相同的导航样式 */
+        nav {
+            background-color: #333;
+            padding: 1em;
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+        }
+        nav li {
+            margin: 0 20px;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        nav a:hover {
+            background-color: #666;
+        }
+        .content {
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        form div {
+            margin: 15px 0;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #333;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #666;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="5.1.html">首页</a></li>
+            <li><a href="intro.html">简介</a></li>
+            <li><a href="products.html">产品</a></li>
+            <li><a href="services.html">服务</a></li>
+            <li><a href="contact.html">联系我们</a></li>
+            <li><a href="schedule.html">课程安排</a></li>
+        </ul>
+    </nav>
+    <div class="content">
+        <h1>联系我们</h1>
+        <form action="#" method="post">
+            <div>
+                <label for="name">姓名：</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div>
+                <label for="email">邮箱：</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div>
+                <label for="phone">电话：</label>
+                <input type="tel" id="phone" name="phone">
+            </div>
+            <div>
+                <label for="message">留言：</label>
+                <textarea id="message" name="message" rows="4"></textarea>
+            </div>
+            <button type="submit">发送</button>
+        </form>
+        
+        <div class="contact-info" style="margin-top: 30px;">
+            <h2>其他联系方式</h2>
+            <p>地址：北京市朝阳区xxx街xxx号</p>
+            <p>电话：010-xxxxxxxx</p>
+            <p>邮箱：contact@example.com</p>
+        </div>
+    </div>
+</body>
+</html> 

@@ -1,0 +1,440 @@
+:root {
+  /* 字号系统 */
+  --base-font: 16px;         
+  --ratio: 1.618;            
+  
+  --h1: calc(var(--base-font) * 2.618);
+  --h2: calc(var(--base-font) * 1.618);
+  --h3: calc(var(--base-font) * 1.309);
+  --h4: calc(var(--base-font) * 1.118);
+  --body: var(--base-font);
+  --small: calc(var(--base-font) / 1.618);
+
+  /* 禅意配色方案 */
+  --color-primary: #2c3338;    /* 深墨色 */
+  --color-secondary: #545b61;  /* 淡墨色 */
+  --color-accent: #8b9198;     /* 青灰色 */
+  --color-light: #f7f7f7;      /* 米白色 */
+  --color-white: #ffffff;      /* 纯白色 */
+
+  /* 间距系统 */
+  --spacing-unit: 1rem;
+  --spacing-xs: calc(var(--spacing-unit) / 2);
+  --spacing-sm: var(--spacing-unit);
+  --spacing-md: calc(var(--spacing-unit) * 1.618);
+  --spacing-lg: calc(var(--spacing-unit) * 2.618);
+  --spacing-xl: calc(var(--spacing-unit) * 4.236);
+} 
+
+/* 基础排版样式 */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  font-size: var(--body);
+  line-height: 1.618;
+  color: var(--color-primary);
+  background-color: var(--color-white);
+  margin: 0;
+  padding: 0;
+}
+
+/* 标题体系 */
+h1, h2, h3, h4 {
+  font-weight: 500;
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-md);
+  max-width: 36em;          /* 与段落保持一致的宽度 */
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 var(--spacing-md); /* 添加左右内边距 */
+  text-align: left;         /* 改回左对齐 */
+}
+
+h1 { 
+  font-size: var(--h1); 
+  line-height: 1.3; 
+  margin-top: var(--spacing-xl);
+  letter-spacing: -0.02em;
+}
+
+h2 { 
+  font-size: var(--h2); 
+  line-height: 1.4; 
+  margin-top: var(--spacing-lg);
+  letter-spacing: -0.01em;
+}
+
+h3 { 
+  font-size: var(--h3); 
+  line-height: 1.5;
+  margin-top: var(--spacing-md);
+}
+
+/* 正文段落 */
+p {
+  margin-bottom: var(--spacing-md);
+  color: var(--color-secondary);
+  text-align: justify;      /* 两端对齐 */
+  text-justify: inter-word; /* 词间调整 */
+  hanging-punctuation: first; /* 标点悬挂 */
+  max-width: 36em;          /* 限制行宽，提高可读性 */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* 首段特殊处理 */
+h1 + p,
+h2 + p,
+h3 + p {
+  text-indent: 0;          /* 标题后段落无需缩进 */
+}
+
+/* 代码块 */
+pre {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.9em;
+  line-height: 1.5;
+  padding: var(--spacing-md);
+  margin: var(--spacing-lg) 0;
+  background-color: var(--color-light);
+  border-left: calc(var(--spacing-xs) / 2) solid var(--color-accent);
+  border-radius: 3px;
+  overflow-x: auto;
+}
+
+/* 图片 */
+img {
+  display: block;
+  margin: var(--spacing-lg) auto;
+  max-width: 88%;
+  height: auto;
+  box-shadow: 0 calc(var(--spacing-xs) / 2) var(--spacing-sm) rgba(0, 0, 0, 0.15);
+  border-radius: 3px;
+}
+
+/* 链接样式 */
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  border-bottom: calc(var(--spacing-xs) / 4) solid var(--color-accent);
+  transition: all 0.3s ease;
+  padding-bottom: calc(var(--spacing-xs) / 3);
+}
+
+a:hover {
+  color: var(--color-accent);
+  border-bottom-color: var(--color-primary);
+}
+
+/* 导航链接特殊样式 */
+nav a {
+  border-bottom: none;
+  margin: 0 var(--spacing-sm);
+  position: relative;
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: calc(var(--spacing-xs) / 4);
+  bottom: calc(var(--spacing-xs) * -1);
+  left: 0;
+  background-color: var(--color-accent);
+  transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* 外部链接标识 */
+a[href^="http"]:after {
+  content: '↗';
+  font-size: var(--small);
+  margin-left: calc(var(--spacing-xs) / 2);
+  opacity: 0.6;
+}
+
+/* 列表基础样式 */
+ul, ol {
+  padding-left: calc(var(--spacing-unit) * 1.618); /* 黄金缩进 */
+  margin: var(--spacing-md) 0;
+  color: var(--color-secondary);
+}
+
+/* 无序列表 */
+ul {
+  list-style: none;
+}
+
+ul li {
+  position: relative;
+  margin-bottom: calc(var(--spacing-sm) / 1.618);
+  padding-left: calc(var(--spacing-unit) * 0.618); /* 添加左内边距 */
+}
+
+ul li::before {
+  content: '';
+  position: absolute;
+  left: 0; /* 调整标记位置 */
+  top: calc(var(--spacing-xs) / 1.618);
+  width: calc(var(--spacing-xs) / 1.618);
+  height: calc(var(--spacing-xs) / 1.618);
+  background-color: var(--color-accent);
+  opacity: 0.618; /* 使用黄金比例透明度 */
+  border-radius: 50%;
+}
+
+/* 有序列表 */
+ol {
+  counter-reset: item;
+  list-style: none;
+}
+
+ol li {
+  position: relative;
+  margin-bottom: calc(var(--spacing-sm) / 1.618);
+  padding-left: calc(var(--spacing-unit) * 0.618); /* 添加左内边距 */
+}
+
+ol li::before {
+  content: counter(item);
+  counter-increment: item;
+  position: absolute;
+  left: 0; /* 调整标记位置 */
+  font-size: var(--small);
+  color: var(--color-accent);
+  font-weight: 500;
+  opacity: 0.618; /* 使用黄金比例透明度 */
+}
+
+/* 嵌套列表调整 */
+ul ul, 
+ul ol, 
+ol ul, 
+ol ol {
+  margin: calc(var(--spacing-xs) / 1.618) 0;
+  padding-left: calc(var(--spacing-unit) * 1); /* 减少嵌套缩进 */
+}
+
+/* 列表内链接样式特殊处理 */
+li > a {
+  display: inline-block;
+  border-bottom-width: calc(var(--spacing-xs) / 6);
+}
+
+/* 引用块样式 */
+blockquote {
+  margin: var(--spacing-lg) 0;
+  padding: var(--spacing-md) var(--spacing-lg);
+  position: relative;
+  background-color: var(--color-light);
+  border-radius: 3px;
+}
+
+/* 引用块左边装饰线 */
+blockquote::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: calc(var(--spacing-xs) / 2);
+  background-color: var(--color-accent);
+  opacity: 0.7;
+  border-radius: 3px 0 0 3px;
+}
+
+/* 引用块内容样式 */
+blockquote p {
+  margin: 0;
+  color: var(--color-secondary);
+  font-size: calc(var(--body) * 1.1);
+  line-height: 1.618;
+  font-style: italic;
+}
+
+/* 引用来源样式 */
+blockquote cite {
+  display: block;
+  margin-top: var(--spacing-sm);
+  font-size: var(--small);
+  color: var(--color-accent);
+  font-style: normal;
+}
+
+/* 嵌套引用样式 */
+blockquote blockquote {
+  margin: var(--spacing-md) 0;
+  opacity: 0.9;
+}
+
+/* 引用块内链接样式特殊处理 */
+blockquote a {
+  border-bottom-color: var(--color-accent);
+  opacity: 0.8;
+}
+
+blockquote a:hover {
+  opacity: 1;
+}
+
+/* 水平线样式 */
+hr {
+  border: none;
+  height: calc(var(--spacing-xs) / 8);  /* 约0.618px */
+  margin: var(--spacing-xl) auto;       /* 与H1间距保持一致 */
+  background: linear-gradient(
+    90deg, 
+    transparent 0%,
+    var(--color-accent) 50%,
+    transparent 100%
+  );
+  opacity: 0.618;  /* 使用黄金比例透明度 */
+  width: 88%;      /* 与图片宽度保持一致 */
+}
+
+/* 特殊水平线样式 - 短分隔线 */
+hr.short {
+  width: calc(var(--spacing-unit) * 1.618);
+  margin: var(--spacing-md) auto;
+}
+
+/* 特殊水平线样式 - 装饰线 */
+hr.decorative {
+  height: calc(var(--spacing-xs) / 6);
+  background: linear-gradient(
+    90deg, 
+    transparent 0%,
+    var(--color-accent) 30%,
+    var(--color-primary) 50%,
+    var(--color-accent) 70%,
+    transparent 100%
+  );
+  width: 61.8%;  /* 黄金比例 */
+}
+
+/* 容器最大宽度控制 */
+.container {
+  max-width: 45rem;        /* 约720px，适合阅读的最佳宽度 */
+  margin: 0 auto;
+  padding: 0 calc(var(--spacing-unit) * 2.618); /* 增加左右内边距 */
+}
+
+/* 响应式适配 */
+@media (max-width: 768px) {
+  /* 调整根变量 */
+  :root {
+    --base-font: 18px;      /* 移动端放大基准字号 */
+    --spacing-unit: 0.875rem;  /* 缩小基础间距单位 */
+  }
+
+  /* 调整容器边距 */
+  body {
+    padding: 0 calc(var(--spacing-unit) * 0.618);
+  }
+
+  /* 调整图片样式 */
+  img {
+    max-width: 100%;        /* 移动端全宽 */
+    margin: calc(var(--spacing-unit) * 1.618) 0;
+    box-shadow: none;       /* 移除阴影 */
+  }
+
+  /* 调整标题边距 */
+  h1, h2, h3, h4 {
+    max-width: 100%;
+    padding: 0 var(--spacing-md);
+  }
+
+  /* 调整列表缩进 */
+  ul, ol {
+    padding-left: calc(var(--spacing-unit) * 1);
+  }
+
+  /* 调整引用块样式 */
+  blockquote {
+    padding: var(--spacing-sm) var(--spacing-md);
+    margin: var(--spacing-md) 0;
+  }
+
+  /* 调整水平线 */
+  hr {
+    width: 100%;
+    margin: var(--spacing-lg) auto;
+  }
+
+  hr.decorative {
+    width: 88%;
+  }
+
+  .container {
+    padding: 0 var(--spacing-lg); /* 平板端保持较大边距 */
+  }
+  
+  p {
+    max-width: 100%;       /* 移动端取消行宽限制 */
+    text-align: left;      /* 移动端取消两端对齐 */
+    padding: 0 var(--spacing-md); /* 段落两侧留白 */
+  }
+}
+
+/* 小屏幕设备适配 */
+@media (max-width: 480px) {
+  :root {
+    --base-font: 16px;      /* 更小屏幕恢复基准字号 */
+  }
+
+  /* 简化导航链接效果 */
+  nav a::after {
+    display: none;
+  }
+
+  nav a:hover {
+    opacity: 0.618;
+  }
+
+  /* 调整代码块 */
+  pre {
+    padding: var(--spacing-sm);
+    margin: var(--spacing-md) calc(var(--spacing-unit) * -0.618);
+    border-radius: 0;
+  }
+
+  /* 调整外部链接图标 */
+  a[href^="http"]:after {
+    display: none;
+  }
+
+  .container {
+    padding: 0 var(--spacing-md); /* 手机端适当减小边距 */
+  }
+  
+  p {
+    padding: 0 var(--spacing-sm);
+  }
+
+  h1, h2, h3, h4 {
+    padding: 0 var(--spacing-sm);
+  }
+}
+
+/* 文章容器 */
+.article-container {
+  max-width: 45rem;
+  margin: 0 auto;
+  padding: var(--spacing-xl) calc(var(--spacing-unit) * 2.618);
+}
+
+/* 文章标题 */
+.article-title {
+  text-align: center;      /* 只有文章主标题居中 */
+  margin-bottom: var(--spacing-lg);
+}
+
+/* 文章图片 */
+.article-image {
+  margin: var(--spacing-lg) auto;
+  max-width: 88%;
+  border-radius: 3px;
+} 

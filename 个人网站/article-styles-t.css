@@ -1,0 +1,195 @@
+/* 间距系统 - 使用黄金比例 */
+:root {
+  --base-unit: 1rem;
+  --ratio: 1.618;  /* 黄金比例 */
+  
+  /* 基础间距 */
+  --spacing-unit: var(--base-unit);
+  --spacing-xs: calc(var(--spacing-unit) / var(--ratio));     /* 0.618rem */
+  --spacing-sm: var(--spacing-unit);                          /* 1rem */
+  --spacing-md: calc(var(--spacing-unit) * var(--ratio));     /* 1.618rem */
+  --spacing-lg: calc(var(--spacing-unit) * var(--ratio) * var(--ratio));  /* 2.618rem */
+  --spacing-xl: calc(var(--spacing-unit) * var(--ratio) * var(--ratio) * var(--ratio));  /* 4.236rem */
+
+  /* 行高与段落间距 */
+  --line-height-base: var(--ratio);  /* 1.618 */
+  --paragraph-spacing: calc(var(--spacing-unit) * var(--ratio));  /* 1.618rem */
+
+  /* 添加字号定义 - 使用黄金比例 */
+  --base-font: 16px;
+  --font-xs: calc(var(--base-font) / var(--ratio));     /* 10px */
+  --font-sm: calc(var(--base-font) * 0.875);            /* 14px */
+  --font-base: var(--base-font);                        /* 16px */
+  --font-md: calc(var(--base-font) * var(--ratio));     /* 26px */
+  --font-lg: calc(var(--base-font) * var(--ratio) * 1.2); /* 31px */
+  --font-xl: calc(var(--base-font) * var(--ratio) * 1.5); /* 39px */
+
+  /* 添加字体族变量 */
+  --font-serif: "京華老宋体_KingHwa", "宋体-简", "宋体", SimSun, serif;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+/* 调整标题间距 */
+.article-content h1 {
+  font-size: var(--font-xl);
+  letter-spacing: -0.02em;
+  margin: var(--spacing-lg) auto var(--spacing-md);  /* 2.618rem auto 1.618rem */
+  color: #fff;
+}
+
+.article-content h2 {
+  font-size: var(--font-lg);
+  letter-spacing: -0.01em;
+  margin: var(--spacing-xl) auto var(--spacing-md);  /* 4.236rem auto 1.618rem */
+  border-bottom: 1px solid #333;
+  padding-bottom: 0.5rem;
+  color: #fff;
+}
+
+.article-content h3 {
+  font-size: var(--font-md);
+  margin: var(--spacing-lg) auto var(--spacing-md);  /* 2.618rem auto 1.618rem */
+  color: #fff;
+}
+
+.article-content h4 {
+  font-size: calc(var(--font-base) * 1.2);
+  margin: var(--spacing-md) auto var(--spacing-sm);  /* 1.618rem auto 1rem */
+  color: #fff;
+}
+
+/* 调整段落间距 */
+.article-content p {
+  font-size: var(--font-base);
+  line-height: var(--line-height-base);  /* 1.618 */
+  margin-bottom: var(--paragraph-spacing);  /* 1.618rem */
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* 调整列表间距 */
+.article-content ul,
+.article-content ol {
+  margin: var(--spacing-md) 0;  /* 1.618rem 0 */
+  padding-left: calc(var(--spacing-unit) * var(--ratio));  /* 1.618rem */
+}
+
+/* 调整引用块间距 */
+.article-content blockquote {
+  font-family: var(--font-serif);
+  font-size: calc(var(--font-base) * 1.1);
+  font-style: italic;
+  margin: var(--spacing-md) 0;  /* 1.618rem 0 */
+  padding: var(--spacing-md) var(--spacing-lg);  /* 1.618rem 2.618rem */
+  color: #bbb;
+}
+
+/* 调整图片间距 */
+.article-content img {
+  margin: var(--spacing-lg) auto;  /* 2.618rem auto */
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+  :root {
+    --base-unit: 0.875rem;  /* 缩小基础单位 */
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --base-unit: 0.75rem;  /* 进一步缩小基础单位 */
+  }
+}
+
+.article-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: calc(var(--spacing-unit) * var(--ratio)) var(--spacing-lg);  /* 1.618rem 2.618rem */
+    background-color: #1a1a1a;
+}
+
+.article-content {
+    font-family: var(--font-serif);
+    line-height: var(--ratio);
+    color: #fff;
+}
+
+.article-meta {
+    font-family: var(--font-serif);
+    font-size: var(--font-sm);
+    color: #999;
+    margin-bottom: 2rem;
+}
+
+.article-content h2 {
+    margin-top: 3rem;
+    margin-bottom: 1.5rem;
+}
+
+.article-content h3 {
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+}
+
+.article-content h4 {
+    margin-top: 1.5rem;
+}
+
+.article-content p {
+    margin-bottom: 1.2rem;
+}
+
+.article-content blockquote {
+    border-left: 4px solid #333;
+    padding-left: 1rem;
+    margin: 1rem 0;
+}
+
+.article-content ul, .article-content ol {
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 1.2rem;
+    padding-left: 2rem;
+}
+
+.article-content img {
+    max-width: 100%;
+    margin: 1rem 0;
+}
+
+.article-content strong {
+    color: #fff;
+}
+
+.article-content em {
+    color: #bbb;
+}
+
+body {
+    background-color: #1a1a1a;
+    font-family: var(--font-serif);
+    font-size: var(--font-base);
+    line-height: var(--ratio);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.article-content a {
+    color: #7eb6ff;
+    text-decoration: none;
+}
+
+.article-content a:hover {
+    text-decoration: underline;
+}
+
+/* 导航区域间距 */
+.nav-area {
+  padding: calc(var(--spacing-unit) * var(--ratio)) 0;  /* 1.618rem 0 */
+  margin-bottom: var(--spacing-md);  /* 1.618rem */
+}
+
+/* 页面顶部区域 */
+.page-header {
+  padding: var(--spacing-md) 0;  /* 1.618rem 0 */
+  margin-bottom: var(--spacing-lg);  /* 2.618rem */
+} 

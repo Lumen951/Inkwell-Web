@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 示例页面</title>
+    <style>
+        /* 基础样式 */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #333;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        nav {
+            background-color: #f4f4f4;
+            padding: 1rem;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: #333;
+            text-decoration: none;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        article {
+            background-color: #fff;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* 拖放区域样式 */
+        .draggable {
+            width: 100px;
+            height: 100px;
+            background-color: #ff6b6b;
+            color: white;
+            text-align: center;
+            line-height: 100px;
+            cursor: move;
+            margin-bottom: 1rem;
+        }
+
+        .drop-zone {
+            width: 200px;
+            height: 200px;
+            border: 2px dashed #666;
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>欢迎来到 HTML5 示例页面</h1>
+        <p id="userGreeting">欢迎回来！</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#home">首页</a></li>
+            <li><a href="#about">关于</a></li>
+            <li><a href="#contact">联系我们</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <article>
+            <h2>HTML5 多媒体示例</h2>
+            <audio controls>
+                <source src="https://www.w3schools.com/html/horse.ogg" type="audio/ogg">
+                <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+                您的浏览器不支持音频元素。
+            </audio>
+
+            <h3>视频示例</h3>
+            <video width="320" height="240" controls>
+                <source src="https://www.w3schools.com/html/movie.mp4" type="video/mp4">
+                <source src="https://www.w3schools.com/html/movie.ogg" type="video/ogg">
+                您的浏览器不支持视频标签。
+            </video>
+        </article>
+
+        <article>
+            <h2>拖放演示</h2>
+            <div id="draggable" class="draggable" draggable="true">
+                拖动我
+            </div>
+            <div id="dropZone" class="drop-zone">
+                放置区域
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 HTML5 示例页面</p>
+    </footer>
+
+    <script>
+        // 用户名存储和显示
+        document.addEventListener('DOMContentLoaded', function() {
+            let userName = localStorage.getItem('userName');
+            
+            if (!userName) {
+                userName = prompt('请输入您的名字：');
+                if (userName) {
+                    localStorage.setItem('userName', userName);
+                }
+            }
+
+            if (userName) {
+                document.getElementById('userGreeting').textContent = `欢迎回来，${userName}！`;
+            }
+        });
+
+        // 拖放功能实现
+        const draggable = document.getElementById('draggable');
+        const dropZone = document.getElementById('dropZone');
+
+        draggable.addEventListener('dragstart', function(e) {
+            e.dataTransfer.setData('text/plain', e.target.id);
+            e.target.style.opacity = '0.5';
+        });
+
+        draggable.addEventListener('dragend', function(e) {
+            e.target.style.opacity = '1';
+        });
+
+        dropZone.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            this.style.background = '#e9ecef';
+        });
+
+        dropZone.addEventListener('dragleave', function(e) {
+            this.style.background = 'none';
+        });
+
+        dropZone.addEventListener('drop', function(e) {
+            e.preventDefault();
+            const id = e.dataTransfer.getData('text/plain');
+            const draggableElement = document.getElementById(id);
+            
+            this.style.background = 'none';
+            this.innerHTML = '已成功放置！';
+            this.style.color = '#28a745';
+        });
+    </script>
+</body>
+</html>
+
+```
+    一个标准的HTML文档通常包含以下几个部分：
+    文档类型声明 (DOCTYPE html>)
+    HTML 根元素 (<html>) lang属性用于指定说明文档的语言，这里我们用zh-CN表示中文（简体）
+    头部 (<head>) 标题包含了文档的元数据，如标题、字符集、样式表链接等等。这些信息不会显示在网页上，但会影响浏览器和搜索引擎对网页的理解。
+        <meta charset="UTF-8"> 定义了文档的字符编码为UTF-8，这是最常用的字符编码。
+        <title> 标签定义了网页的标题，这个标题会显示在浏览器的标签栏中。
+    主体 (<body>) 这是网页的主体内容，所有可见的元素都放在这里。
+```
+
+

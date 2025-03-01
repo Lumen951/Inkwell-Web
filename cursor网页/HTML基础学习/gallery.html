@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>响应式图片库</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="nav">
+        <ul>
+            <li><a href="practice3.1.1.html">页面一</a></li>
+            <li><a href="practice3.1.2.html">页面二</a></li>
+            <li><a href="gallery.html">图片库</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1>响应式图片库</h1>
+        
+        <div class="card">
+            <h2>关于这个图片库</h2>
+            <p>这是一个响应式图片库示例，展示了如何使用 CSS Grid 和媒体查询来创建自适应的图片布局。
+               将鼠标悬停在图片上可以看到动画效果和图片说明。</p>
+        </div>
+
+        <div class="gallery">
+            <!-- 图片项目 1 -->
+            <div class="gallery-item">
+                <img src="https://picsum.photos/500/300?random=1" 
+                     alt="风景图片 1"
+                     loading="lazy">
+                <div class="gallery-caption">美丽的自然风光 1</div>
+            </div>
+
+            <!-- 图片项目 2 -->
+            <div class="gallery-item">
+                <img src="https://picsum.photos/500/300?random=2" 
+                     alt="风景图片 2"
+                     loading="lazy">
+                <div class="gallery-caption">美丽的自然风光 2</div>
+            </div>
+
+            <!-- 图片项目 3 -->
+            <div class="gallery-item">
+                <img src="https://picsum.photos/500/300?random=3" 
+                     alt="风景图片 3"
+                     loading="lazy">
+                <div class="gallery-caption">美丽的自然风光 3</div>
+            </div>
+
+            <!-- 图片项目 4 -->
+            <div class="gallery-item">
+                <img src="https://picsum.photos/500/300?random=4" 
+                     alt="风景图片 4"
+                     loading="lazy">
+                <div class="gallery-caption">美丽的自然风光 4</div>
+            </div>
+
+            <!-- 图片项目 5 -->
+            <div class="gallery-item">
+                <img src="https://picsum.photos/500/300?random=5" 
+                     alt="风景图片 5"
+                     loading="lazy">
+                <div class="gallery-caption">美丽的自然风光 5</div>
+            </div>
+
+            <!-- 图片项目 6 -->
+            <div class="gallery-item">
+                <img src="https://picsum.photos/500/300?random=6" 
+                     alt="风景图片 6"
+                     loading="lazy">
+                <div class="gallery-caption">美丽的自然风光 6</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 图片加载错误处理
+        document.querySelectorAll('.gallery-item img').forEach(img => {
+            img.onerror = function() {
+                this.src = 'https://via.placeholder.com/500x300?text=图片加载失败';
+            };
+        });
+
+        // 添加加载动画
+        document.querySelectorAll('.gallery-item img').forEach(img => {
+            if (!img.complete) {
+                img.parentElement.classList.add('loading');
+                img.onload = function() {
+                    this.parentElement.classList.remove('loading');
+                };
+            }
+        });
+    </script>
+</body>
+</html> 

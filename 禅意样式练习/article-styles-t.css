@@ -1,0 +1,91 @@
+/* 字体系统 */
+:root {
+  /* 字号定义 - 使用黄金比例 */
+  --base-font: 16px;
+  --ratio: 1.618;
+  
+  --font-xs: calc(var(--base-font) / var(--ratio));     /* 10px */
+  --font-sm: calc(var(--base-font) * 0.875);            /* 14px */
+  --font-base: var(--base-font);                        /* 16px */
+  --font-md: calc(var(--base-font) * var(--ratio));     /* 26px */
+  --font-lg: calc(var(--base-font) * var(--ratio) * 1.2); /* 31px */
+  --font-xl: calc(var(--base-font) * var(--ratio) * 1.5); /* 39px */
+
+  /* 添加字体族变量 */
+  --font-serif: "京華老宋体_KingHwa", "宋体-简", "宋体", SimSun, serif;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+/* 基础字体设置 */
+body {
+  font-family: var(--font-serif);  /* 使用京华老宋体 */
+  font-size: var(--font-base);  /* 基础字号 */
+  line-height: var(--ratio);    /* 1.618的行高 */
+  -webkit-font-smoothing: antialiased;  /* 字体平滑 */
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 标题字体样式 */
+.article-content h1,
+.article-content h2,
+.article-content h3 {
+  font-family: var(--font-serif);  /* 标题也使用京华老宋体 */
+  font-size: var(--font-xl);    /* 39px */
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.article-content h2 {
+  font-size: var(--font-lg);    /* 31px */
+  letter-spacing: -0.01em;
+}
+
+.article-content h3 {
+  font-size: var(--font-md);    /* 26px */
+}
+
+/* 正文字体样式 */
+.article-content p {
+  font-family: var(--font-serif);
+  font-size: var(--font-base);  /* 16px */
+  line-height: var(--ratio);    /* 1.618 */
+  font-weight: 400;
+}
+
+/* 引用文字样式 */
+.article-content blockquote {
+  font-family: var(--font-serif);
+  font-size: calc(var(--font-base) * 1.1);  /* 略大于正文 */
+  font-style: italic;
+}
+
+/* 代码字体 */
+pre, code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: var(--font-sm);    /* 14px */
+}
+
+/* 小号文字 */
+.article-meta, 
+.footnote, 
+.caption {
+  font-size: var(--font-sm);    /* 14px */
+  color: var(--text-secondary);
+}
+
+/* 响应式字体调整 */
+@media (max-width: 768px) {
+  :root {
+    --base-font: 15px;  /* 平板端稍微缩小字号 */
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --base-font: 14px;  /* 手机端进一步缩小字号 */
+  }
+  
+  .article-content h1 {
+    font-size: calc(var(--font-lg) * 1.2);  /* 稍微调整标题大小 */
+  }
+} 
